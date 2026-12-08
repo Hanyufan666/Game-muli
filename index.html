@@ -18,9 +18,11 @@
 img.photo-art{object-fit:cover!important;border-radius:50%;border:2px solid #fffdf2;outline:1px solid var(--photo-border,#91a382)}
 @media(max-width:780px){.evolution-track{flex-wrap:nowrap;gap:3px}.evolution-item{flex:1}.evolution-item img{width:34px;height:34px}.evolution-item:last-child img{width:40px;height:40px;margin:-3px 0}.evolution-item:not(:last-child)::after{right:-2px;top:9px}}
 @media(max-width:360px){.evolution-item img{width:29px;height:29px}.evolution-item:last-child img{width:33px;height:33px;margin:-2px 0}}
+.effects-link{margin:22px auto 0;display:flex;gap:9px;font-size:11px;background:#edf1e3;border-color:#d8e0cd}.effects-link>span{font-size:9px;color:#8c997e;margin-left:8px}.effects-dialog{max-width:540px}.effect-tabs{display:flex;gap:7px;margin:18px 0 14px}.effect-tabs button{flex:1;border:1px solid #dce4d3;background:#f4f6ee;color:#829174;padding:10px 5px;border-radius:12px;font-size:11px;transition:background .2s,color .2s}.effect-tabs button[aria-pressed="true"]{background:#315b4c;border-color:#315b4c;color:#fffdf2}#effects-preview{display:block;width:100%;height:auto;aspect-ratio:7/5;border:1px solid #dce3d2;border-radius:18px}.effect-caption{color:#7c8c72;font-size:11px;line-height:1.8;text-align:center;min-height:40px;margin:15px 0 0}.effects-dialog .dialog-bottom{flex-wrap:wrap;gap:8px}.effects-dialog .dialog-bottom>.quiet-button{font-size:10px;padding:9px 10px}.effects-dialog .dialog-bottom>.primary-button{padding:11px 16px;font-size:11px;margin-left:auto}.effects-dialog button:focus-visible,.effects-link:focus-visible{outline:3px solid #b8c79e;outline-offset:3px}@media(max-width:400px){.effect-tabs button{font-size:9px;padding:10px 2px}.effects-dialog .dialog-bottom>.quiet-button{padding:8px 7px;font-size:9px}.effects-link>span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.combo.show{opacity:1}}
 
 </style>
+  
   
   
   
@@ -60,10 +62,18 @@ img.photo-art{object-fit:cover!important;border-radius:50%;border:2px solid #fff
         <section class="goal-card"><div class="eyebrow">THE BIG ONE</div><div id="goal-art" class="goal-art"></div><h2>今天，合一颗<br>大牡蛎吧。</h2><p>两颗大牡蛎相遇，<br>一起消除，继续合成。</p><div class="goal-progress"><span id="discovery-label">已发现 1 / 7</span><span id="discovery-percent">14%</span></div><div class="progress-track"><span id="discovery-bar"></span></div></section>
       </aside>
     </main>
-    <section class="evolution-section" aria-label="贝壳合成路线"><div class="evolution-heading"><span class="tiny-heading">每一次相遇，都大一点</span><button id="edit-images-btn" type="button">查看图鉴 / 更换图片 <svg><use href="#i-arrow"/></svg></button></div><div id="evolution" class="evolution-track"></div></section>
+    <section class="evolution-section" aria-label="贝壳合成路线"><div class="evolution-heading"><span class="tiny-heading">每一次相遇，都大一点</span><button id="edit-images-btn" type="button">查看图鉴 / 更换图片 <svg><use href="#i-arrow"/></svg></button></div><div id="evolution" class="evolution-track"></div><button id="effects-btn" class="effects-link quiet-button" type="button"><svg><use href="#i-play"/></svg>试试弹性与音效 <span>落地 · 合成 · 消除</span></button></section>
     <footer><span>MADE OF LITTLE OCEAN MOMENTS</span><span>小小牡蛎，大大满足 <span aria-hidden="true">〰</span></span></footer>
   </div>
   <dialog id="collection-dialog" class="collection-dialog" aria-labelledby="collection-title"><div class="dialog-heading"><div><span class="eyebrow">YOUR OYSTER COLLECTION</span><h2 id="collection-title">牡蛎成长图鉴</h2></div><button id="close-collection" class="icon-button" type="button" aria-label="关闭图鉴"><svg><use href="#i-close"/></svg></button></div><p class="dialog-intro">从小到大，一步步变成大牡蛎。为每一级换上你的专属图片吧。</p><div class="asset-actions"><label class="quiet-button" for="batch-images"><svg><use href="#i-upload"/></svg>批量换图</label><input id="batch-images" type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple hidden><span>按文件名顺序，从第 1 级依次替换</span></div><div id="collection-grid" class="collection-grid"></div><p class="asset-note">支持 PNG、JPG、WebP、AVIF；建议使用透明背景的正方形图片。换图会保存在当前浏览器中。</p><div class="dialog-bottom"><span>相同等级碰在一起，就会升一级。</span><button id="done-collection" class="primary-button" type="button">回到海边 <svg><use href="#i-arrow"/></svg></button></div></dialog>
+  <dialog id="effects-dialog" class="collection-dialog effects-dialog" aria-labelledby="effects-title">
+    <div class="dialog-heading"><div><span class="eyebrow">A LITTLE BOUNCE & JOY</span><h2 id="effects-title">让快乐弹一下</h2></div><button id="close-effects" class="icon-button" type="button" aria-label="关闭效果预览"><svg><use href="#i-close"/></svg></button></div>
+    <p class="dialog-intro">选一个效果，看看牡蛎的弹性，也听听它们相遇的声音。当前这一局会为你暂停。</p>
+    <div class="effect-tabs" role="group" aria-label="选择效果示例"><button type="button" data-demo="bounce" aria-pressed="true">01 落地回弹</button><button type="button" data-demo="merge" aria-pressed="false">02 合成绽放</button><button type="button" data-demo="clear" aria-pressed="false">03 大牡蛎消除</button></div>
+    <canvas id="effects-preview" width="420" height="300" role="img" aria-label="牡蛎落地、合成与消除的动画示例"></canvas>
+    <p id="effect-caption" class="effect-caption" role="status">落地时轻轻压扁，再弹回圆圆的样子。</p>
+    <div class="dialog-bottom"><button id="effects-sound" class="quiet-button" type="button" aria-pressed="true">音效已开启</button><button id="replay-effect" class="quiet-button" type="button"><svg><use href="#i-reset"/></svg>再看一次</button><button id="done-effects" class="primary-button" type="button">回到游戏</button></div>
+  </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
   <noscript><div class="noscript">请启用浏览器的 JavaScript，开始合成大牡蛎。</div></noscript>
 <script>
@@ -86,7 +96,7 @@ img.photo-art{object-fit:cover!important;border-radius:50%;border:2px solid #fff
       for (const b of this.bodies) { b.sleeping = false; b.restTicks = 0; }
     }
     clear() { this.bodies = []; }
-    step(dt, contact) {
+    step(dt, contact, impact) {
       const drag = Math.pow(0.996, dt * 60);
       for (const b of this.bodies) {
         b.beforeX = b.x; b.beforeY = b.y;
@@ -105,7 +115,7 @@ img.photo-art{object-fit:cover!important;border-radius:50%;border:2px solid #fff
         for (let outer = 0; outer < count; outer++) {
           const i = pass % 2 ? count - outer - 1 : outer;
           const a = this.bodies[i];
-          this.bounds(a);
+          this.bounds(a, impact);
           for (let j = i + 1; j < count; j++) {
             const b = this.bodies[j];
             const reach = a.radius + b.radius;
@@ -114,10 +124,12 @@ img.photo-art{object-fit:cover!important;border-radius:50%;border:2px solid #fff
             let distanceSq = dx * dx + dy * dy;
             if (distanceSq > reach * reach + 0.2) continue;
             const pair = `${a.id}:${b.id}`;
-            if (!contacts.has(pair)) { contacts.add(pair); contact?.(a, b); }
+            const firstContact = !contacts.has(pair);
+            if (firstContact) { contacts.add(pair); contact?.(a, b); }
             if (distanceSq < 0.000001) { dx = a.id % 2 ? 0.01 : -0.01; dy = -0.01; distanceSq = dx * dx + dy * dy; }
             const distance = Math.sqrt(distanceSq), nx = dx / distance, ny = dy / distance;
             const incoming = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+            if (firstContact && incoming < -75) { impact?.(a, nx, ny, -incoming); impact?.(b, -nx, -ny, -incoming); }
             if (incoming < -70 || reach - distance > 3) {
               a.sleeping = b.sleeping = false; a.restTicks = b.restTicks = 0;
             }
@@ -130,7 +142,7 @@ img.photo-art{object-fit:cover!important;border-radius:50%;border:2px solid #fff
             const relativeX = b.vx - a.vx, relativeY = b.vy - a.vy;
             const approach = relativeX * nx + relativeY * ny;
             if (approach >= 0) continue;
-            const restitution = approach < -90 ? 0.16 : 0;
+            const restitution = approach < -90 ? 0.34 : 0;
             const impulse = -(1 + restitution) * approach / inverseMass;
             a.vx -= impulse * nx * massA; a.vy -= impulse * ny * massA;
             b.vx += impulse * nx * massB; b.vy += impulse * ny * massB;
@@ -144,19 +156,28 @@ img.photo-art{object-fit:cover!important;border-radius:50%;border:2px solid #fff
         }
       }
       for (const b of this.bodies) {
-        this.bounds(b);
+        this.bounds(b, impact);
         if (b.sleeping) continue;
         if (Math.hypot(b.x - b.beforeX, b.y - b.beforeY) < .07 && Math.hypot(b.vx, b.vy) < 25) b.restTicks++;
         else b.restTicks = 0;
         if (b.restTicks >= 60) { b.sleeping = true; b.vx = b.vy = b.spin = 0; }
       }
     }
-    bounds(b) {
-      if (b.x - b.radius < LIMITS.left) { b.x = LIMITS.left + b.radius; if (b.vx < 0) b.vx *= -0.16; }
-      if (b.x + b.radius > LIMITS.right) { b.x = LIMITS.right - b.radius; if (b.vx > 0) b.vx *= -0.16; }
+    bounds(b, impact) {
+      if (b.x - b.radius < LIMITS.left) {
+        b.x = LIMITS.left + b.radius;
+        if (b.vx < -75) impact?.(b, 1, 0, -b.vx);
+        if (b.vx < 0) b.vx *= b.vx < -90 ? -0.42 : 0;
+      }
+      if (b.x + b.radius > LIMITS.right) {
+        b.x = LIMITS.right - b.radius;
+        if (b.vx > 75) impact?.(b, -1, 0, b.vx);
+        if (b.vx > 0) b.vx *= b.vx > 90 ? -0.42 : 0;
+      }
       if (b.y + b.radius > LIMITS.floor) {
         b.y = LIMITS.floor - b.radius;
-        if (b.vy > 0) b.vy = b.vy > 90 ? -b.vy * 0.16 : 0;
+        if (b.vy > 75) impact?.(b, 0, -1, b.vy);
+        if (b.vy > 0) b.vy = b.vy > 90 ? -b.vy * 0.36 : 0;
         b.vx *= 0.94;
         b.spin = b.vx / b.radius * 0.35;
       }
@@ -172,10 +193,115 @@ img.photo-art{object-fit:cover!important;border-radius:50%;border:2px solid #fff
 window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5cbb9","accent":"#a99b83","image":"assets/01.jpg","photo":true,"focus":[0.5,0.5]},{"name":"鲜味牡蛎","radius":21,"points":10,"color":"#e5c9b5","accent":"#bb9480","image":"assets/02.jpg","photo":true,"focus":[0.5,0.5]},{"name":"蓝衣牡蛎","radius":30,"points":30,"color":"#aac8df","accent":"#7298b7","image":"assets/03.jpg","photo":true,"focus":[0.68,0.43]},{"name":"校园牡蛎","radius":40,"points":60,"color":"#b6c8db","accent":"#6e91b4","image":"assets/04.jpg","photo":true,"focus":[0.55,0.5]},{"name":"生日牡蛎","radius":52,"points":100,"color":"#dfd6b5","accent":"#b3a374","image":"assets/05.jpg","photo":true,"focus":[0.56,0.4]},{"name":"元气牡蛎","radius":65,"points":150,"color":"#b9c5b0","accent":"#81967b","image":"assets/06.jpg","photo":true,"focus":[0.5,0.4]},{"name":"大牡蛎","radius":78,"points":210,"color":"#d5bc99","accent":"#a8885f","image":"assets/07.jpg","photo":true,"focus":[0.5,0.35]}];
 </script>
 <script>
+/* Shared spring animation and locally synthesized sound for play and previews. */
+(function (root) {
+  'use strict';
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  function spring(body) {
+    return body.feedback || (body.feedback = { squeeze: 0, speed: 0, axis: 0, pop: 1, popSpeed: 0 });
+  }
+  function impact(body, nx, ny, speed) {
+    const s = spring(body), strength = clamp(speed / 2100, .035, .23);
+    if (strength < Math.abs(s.squeeze) * .6) return;
+    s.axis = Math.atan2(ny, nx) - Math.PI / 2;
+    s.squeeze = Math.max(s.squeeze, strength); s.speed = -strength * 3;
+  }
+  function birth(body) { const s = spring(body); s.pop = .72; s.popSpeed = 3.6; }
+  function advance(body, dt) {
+    const s = body.feedback; if (!s) return;
+    s.speed += (-850 * s.squeeze - 17 * s.speed) * dt;
+    s.squeeze += s.speed * dt;
+    s.popSpeed += (400 * (1 - s.pop) - 14 * s.popSpeed) * dt;
+    s.pop += s.popSpeed * dt;
+    if (Math.abs(s.squeeze) + Math.abs(s.speed) < .0005) { s.squeeze = 0; s.speed = 0; }
+    if (Math.abs(s.pop - 1) + Math.abs(s.popSpeed) < .0005) { s.pop = 1; s.popSpeed = 0; }
+  }
+  function shape(body) {
+    const s = body.feedback;
+    if (!s) return { axis: 0, x: 1, y: 1, pop: 1 };
+    const y = 1 - clamp(s.squeeze, -.14, .25);
+    return { axis: s.axis, x: 1 / y, y, pop: clamp(s.pop, .7, 1.15) };
+  }
+
+  // A soft transient plus an ascending bell chord makes merges easy to hear.
+  // The same synthesis can be rendered with OfflineAudioContext in tests.
+  function synthesize(context, destination, kind, level = 0, combo = 1, onEnded = () => {}) {
+    const now = context.currentTime + .008;
+    const base = 440 * 2 ** ((level * 1.5 + Math.min(4, combo - 1)) / 12);
+    const notes = kind === 'drop' ? [[260, 0, .09, .055, 'sine', 130]]
+      : kind === 'bounce' ? [[175 + level * 16, 0, .12, .065, 'sine', 65]]
+      : kind === 'clear' ? [[base, 0, .3, .13], [base * 1.25, .06, .34, .11], [base * 1.5, .12, .38, .1], [base * 2, .18, .46, .09]]
+      : [[base * .5, 0, .1, .12, 'sine', base * .25], [base, .015, .25, .13], [base * 1.25, .065, .28, .1], [base * 1.5, .115, .34, .085]];
+    for (const [frequency, offset, duration, volume, type = 'triangle', endFrequency] of notes) {
+      const osc = context.createOscillator(), gain = context.createGain(), start = now + offset;
+      osc.type = type; osc.frequency.setValueAtTime(frequency, start);
+      if (endFrequency) osc.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(volume, start + .008);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      osc.connect(gain); gain.connect(destination);
+      osc.onended = () => { osc.disconnect(); gain.disconnect(); onEnded(); };
+      osc.start(start); osc.stop(start + duration + .02);
+    }
+    return notes.length;
+  }
+  class Sound {
+    constructor() {
+      this.context = null; this.master = null; this.muted = false; this.generation = 0;
+      this.voices = 0; this.played = { drop: 0, bounce: 0, merge: 0, clear: 0 }; this.lastBounce = -Infinity;
+    }
+    async unlock() {
+      if (this.muted) return null;
+      try {
+        if (!this.context) {
+          const Context = root.AudioContext || root.webkitAudioContext;
+          if (!Context) return null;
+          this.context = new Context();
+          this.master = this.context.createGain(); this.master.gain.value = .65;
+          const compressor = this.context.createDynamicsCompressor();
+          compressor.threshold.value = -16; compressor.knee.value = 16; compressor.ratio.value = 5;
+          this.master.connect(compressor); compressor.connect(this.context.destination);
+        }
+        if (this.context.state === 'suspended' || this.context.state === 'interrupted') await this.context.resume();
+        return this.context.state === 'running' ? this.context : null;
+      } catch { return null; }
+    }
+    setMuted(muted) {
+      this.muted = muted; this.generation++;
+      if (this.master) {
+        const now = this.context.currentTime;
+        this.master.gain.cancelScheduledValues(now);
+        this.master.gain.setTargetAtTime(muted ? 0 : .65, now, .012);
+      }
+    }
+    async play(kind, level = 0, combo = 1) {
+      if (this.muted) return false;
+      const generation = this.generation, context = await this.unlock();
+      if (!context || this.muted || generation !== this.generation || this.voices > 44) return false;
+      if (kind === 'bounce') {
+        if (context.currentTime - this.lastBounce < .085) return false;
+        this.lastBounce = context.currentTime;
+      }
+      try {
+        this.voices += synthesize(context, this.master, kind, level, combo, () => { this.voices--; });
+        this.played[kind]++;
+        return true;
+      } catch { return false; }
+    }
+    state() { return { muted: this.muted, context: this.context?.state || 'uninitialized', voices: this.voices, played: { ...this.played } }; }
+  }
+  const api = { impact, birth, advance, shape, Sound, synthesize };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.OysterFeedback = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 (function () {
   'use strict';
   const levels = window.OYSTER_LEVELS;
   const { World, LIMITS: B } = window.OysterPhysics;
+  const F = window.OysterFeedback, sound = new F.Sound();
   const $ = id => document.getElementById(id);
   const canvas = $('game'), ctx = canvas.getContext('2d');
   const world = new World();
@@ -188,8 +314,9 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
   let current = 0, next = 0, aim = B.width / 2, lastDrop = -1000;
   let paused = false, ended = false, dangerAt = null;
   let overlay = '', dialogOpen = false, pointerId = null;
-  let muted = false, audio = null, lastMerge = -10000, combo = 0, toastTimer, comboTimer;
-  let saveAt = 0, mergeQueue = [], locked = new Set(), particles = [], ripples = [];
+  let muted = false, lastMerge = -10000, combo = 0, toastTimer, comboTimer;
+  let saveAt = 0, mergeQueue = [], locked = new Set(), effects = effectState();
+  let preview = null;
   let db = null, storageWarning = false, loadingImages = false;
   const customImages = new Map(), art = [], defaultSources = [], defaultLoaded = [];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -279,28 +406,17 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
   }
 
   function unlockAudio() {
-    if (muted) return;
-    try {
-      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state === 'suspended') audio.resume().catch(() => {});
-    } catch { /* Audio is optional. */ }
+    return sound.unlock();
   }
 
-  function tone(level = 0, isDrop = false) {
-    if (muted || !audio || audio.state !== 'running') return;
-    try {
-      const now = audio.currentTime;
-      const notes = isDrop ? [220] : [523.25 * 2 ** (level / 12), 659.25 * 2 ** (level / 12)];
-      notes.forEach((frequency, i) => {
-        const osc = audio.createOscillator(), gain = audio.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(frequency, now + i * .055);
-        gain.gain.setValueAtTime(0, now + i * .055);
-        gain.gain.linearRampToValueAtTime(isDrop ? .025 : .045, now + i * .055 + .008);
-        gain.gain.exponentialRampToValueAtTime(.001, now + i * .055 + .17);
-        osc.connect(gain); gain.connect(audio.destination);
-        osc.start(now + i * .055); osc.stop(now + i * .055 + .2);
-      });
-    } catch { /* Never interrupt a round for sound. */ }
+  function tone(level = 0, isDrop = false, clearing = false) {
+    void sound.play(isDrop ? 'drop' : clearing ? 'clear' : 'merge', level, combo || 1);
+  }
+
+  function impact(body, nx, ny, speed) {
+    if (locked.has(body.id)) return;
+    if (!reducedMotion) F.impact(body, nx, ny, speed);
+    void sound.play('bounce', body.level);
   }
 
   function running() { return !paused && !ended && !dialogOpen && !overlay; }
@@ -330,13 +446,16 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
       const x = clamp((a.x + b.x) / 2, B.left + radius, B.right - radius);
       const y = Math.min(B.floor - radius, (a.y + b.y) / 2);
       world.remove(new Set([a.id, b.id]));
-      if (!clearing) world.add(level, radius, x, y, { born: clock - 2200, mergeAfter: clock + (level === levels.length - 1 ? 0 : 110), vx: (a.vx + b.vx) * .18, vy: Math.min(0, (a.vy + b.vy) * .15) - 22, angle: (a.angle + b.angle) * .25 });
+      if (!clearing) {
+        const born = world.add(level, radius, x, y, { born: clock - 2200, mergeAfter: clock + (level === levels.length - 1 ? 0 : 110), vx: (a.vx + b.vx) * .18, vy: Math.min(0, (a.vy + b.vy) * .15) - 48, angle: (a.angle + b.angle) * .25 });
+        if (!reducedMotion) F.birth(born);
+      }
       combo = clock - lastMerge < 1400 ? combo + 1 : 1; lastMerge = clock;
       score += levels[level].points; mergeCount++;
       discovered = Math.max(discovered, level);
       if (score > best) { best = score; storeLocal(KEY + '-best', best); }
-      celebrate(x, y, levels[level].accent, radius);
-      tone(level);
+      celebrate(x, y, levels[level].accent, radius, clearing, levels[level].points);
+      tone(level, false, clearing);
       if (clearing || combo > 1) {
         $('combo').textContent = clearing ? '大牡蛎消除！' : `${combo} 连合成！`;
         $('combo').classList.remove('show'); void $('combo').offsetWidth; $('combo').classList.add('show');
@@ -347,22 +466,59 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
     mergeQueue = []; locked.clear();
   }
 
-  function celebrate(x, y, color, radius) {
+  function effectState() { return { particles: [], ripples: [], labels: [] }; }
+
+  function celebrate(x, y, color, radius, clearing = false, points = 0, target = effects) {
     if (reducedMotion) return;
-    ripples.push({ x, y, radius, age: 0, color });
-    for (let k = 0; k < 12; k++) {
-      const angle = Math.random() * Math.PI * 2, speed = 35 + Math.random() * 80;
-      particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 40, age: 0, life: .45 + Math.random() * .4, size: 1.5 + Math.random() * 2.2, color });
+    target.ripples.push({ x, y, radius: radius * .65, age: 0, life: .55, color }, { x, y, radius: radius * .35, age: -.08, life: .6, color: '#c4aa60' });
+    const count = clearing ? 40 : 24;
+    for (let k = 0; k < count; k++) {
+      const angle = k / count * Math.PI * 2 + (Math.random() - .5) * .3, speed = 65 + Math.random() * (clearing ? 170 : 105);
+      target.particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 55, age: 0, life: .5 + Math.random() * .45, size: 2 + Math.random() * 3.3, angle, spin: (Math.random() - .5) * 7, kind: k % 3, color: k % 3 ? color : '#c7a75c' });
+    }
+    target.labels.push({ x, y: y - radius * .5, age: 0, life: .95, text: clearing ? `消除 +${points}` : `+${points}`, color: clearing ? '#a3863f' : '#42674e' });
+    target.particles.splice(0, Math.max(0, target.particles.length - 320));
+    target.ripples.splice(0, Math.max(0, target.ripples.length - 32));
+    target.labels.splice(0, Math.max(0, target.labels.length - 24));
+  }
+
+  function advanceEffects(target, dt) {
+    target.particles = target.particles.filter(p => p.age < p.life);
+    for (const p of target.particles) { p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 190 * dt; p.angle += p.spin * dt; }
+    for (const key of ['ripples', 'labels']) { target[key] = target[key].filter(e => e.age < e.life); for (const e of target[key]) e.age += dt; }
+  }
+
+  function drawEffects(target, context = ctx) {
+    for (const r of target.ripples) {
+      if (r.age < 0) continue;
+      const t = clamp(r.age / r.life, 0, 1);
+      context.save(); context.globalAlpha = (1 - t) * .65; context.strokeStyle = r.color; context.lineWidth = (1 - t) * 3;
+      context.beginPath(); context.arc(r.x, r.y, r.radius + Math.sqrt(t) * 65, 0, Math.PI * 2); context.stroke(); context.restore();
+    }
+    for (const p of target.particles) {
+      context.save(); context.globalAlpha = Math.max(0, 1 - p.age / p.life); context.fillStyle = p.color;
+      context.translate(p.x, p.y); context.rotate(p.angle);
+      if (p.kind === 0) {
+        context.beginPath();
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? p.size * .33 : p.size * 1.5; i ? context.lineTo(Math.cos(a) * r, Math.sin(a) * r) : context.moveTo(r, 0); }
+        context.closePath(); context.fill();
+      } else if (p.kind === 1) context.fillRect(-p.size / 2, -p.size, p.size, p.size * 2);
+      else { context.beginPath(); context.arc(0, 0, p.size * .6, 0, Math.PI * 2); context.fill(); }
+      context.restore();
+    }
+    for (const l of target.labels) {
+      const t = clamp(l.age / l.life, 0, 1);
+      context.save(); context.globalAlpha = Math.min(1, (1 - t) * 3); context.textAlign = 'center'; context.font = 'bold 19px "Microsoft YaHei", sans-serif';
+      context.lineWidth = 4; context.strokeStyle = '#fffdf2'; context.fillStyle = l.color;
+      context.strokeText(l.text, l.x, l.y - t * 55); context.fillText(l.text, l.x, l.y - t * 55); context.restore();
     }
   }
 
   function tick() {
     clock += STEP * 1000;
-    world.step(STEP, contact); mergeBodies();
-    particles = particles.filter(p => p.age < p.life);
-    for (const p of particles) { p.age += STEP; p.x += p.vx * STEP; p.y += p.vy * STEP; p.vy += 120 * STEP; }
-    ripples = ripples.filter(r => r.age < .45);
-    for (const r of ripples) r.age += STEP;
+    world.step(STEP, contact, impact); mergeBodies();
+    for (const body of world.bodies) F.advance(body, STEP);
+    advanceEffects(effects, STEP);
     const overflow = world.bodies.some(b => clock - b.born > 2200 && b.y - b.radius < B.danger - 2);
     if (overflow) {
       if (dangerAt === null) dangerAt = clock;
@@ -371,10 +527,13 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
     $('board-status').textContent = dangerAt !== null ? `海面有点满 · ${Math.max(1, Math.ceil((2800 - clock + dangerAt) / 1000))} 秒` : '今日宜 · 合成牡蛎';
   }
 
-  function drawImage(index, x, y, diameter, angle = 0, alpha = 1) {
+  function drawImage(index, x, y, diameter, angle = 0, alpha = 1, deformation = null, ctx = canvas.getContext('2d')) {
     const image = art[index];
     if (!image?.complete || !image.naturalWidth) return;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.globalAlpha = alpha;
+    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = alpha;
+    if (deformation) {
+      ctx.rotate(deformation.axis); ctx.scale(deformation.x * deformation.pop, deformation.y * deformation.pop); ctx.rotate(angle - deformation.axis);
+    } else ctx.rotate(angle);
     if (isPhoto(index)) {
       const size = diameter / 1.09, radius = size / 2;
       const focus = customImages.has(index) ? [.5, .5] : (levels[index].focus || [.5, .5]);
@@ -420,19 +579,8 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
 
   function draw() {
     drawBackground();
-    for (const b of world.bodies) {
-      ctx.save(); ctx.shadowColor = '#39593c1f'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 3;
-      drawImage(b.level, b.x, b.y, b.radius * 2.18, b.angle); ctx.restore();
-    }
-    for (const r of ripples) {
-      ctx.save(); ctx.globalAlpha = (1 - r.age / .45) * .65; ctx.strokeStyle = r.color; ctx.lineWidth = 2 * (1 - r.age / .45);
-      ctx.beginPath(); ctx.arc(r.x, r.y, r.radius + r.age * 65, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-    }
-    for (const p of particles) {
-      ctx.globalAlpha = Math.max(0, 1 - p.age / p.life); ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
+    for (const b of world.bodies) drawBody(b);
+    drawEffects(effects);
     if (!ended) {
       const r = levels[current].radius, x = clamp(aim, B.left + r, B.right - r), spawnY = Math.max(B.spawn, r + 12);
       const ready = clock - lastDrop >= 500;
@@ -454,6 +602,72 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
       }
       if (!ready) roundRect(x - 12, spawnY - r - 11, 24 * clamp((clock - lastDrop) / 500, 0, 1), 2, 1, '#a2b591');
     }
+  }
+
+  function drawBody(body, context = ctx) {
+    const deformation = reducedMotion ? null : F.shape(body);
+    context.save(); context.shadowColor = '#39593c25'; context.shadowBlur = 6; context.shadowOffsetY = 3;
+    drawImage(body.level, body.x, body.y, body.radius * 2.18, body.angle, 1, deformation, context);
+    context.restore();
+  }
+
+  function startPreview(kind) {
+    if (!['bounce', 'merge', 'clear'].includes(kind)) return;
+    preview = { kind, clock: 0, accumulator: 0, world: new World(), effects: effectState(), completed: false, eventCount: 0 };
+    const w = preview.world;
+    if (kind === 'bounce') w.add(3, levels[3].radius, 210, 365, { vy: 45 });
+    else {
+      const level = kind === 'clear' ? 6 : 2, radius = levels[level].radius;
+      w.add(level, radius, kind === 'clear' ? 110 : 135, 430, { vx: 120 });
+      w.add(level, radius, kind === 'clear' ? 310 : 285, 430, { vx: -120 });
+    }
+    $('effect-caption').textContent = { bounce: '落地时轻轻压扁，再弹回圆圆的样子。', merge: '相同牡蛎相遇，弹出新等级与一串清亮音符。', clear: '两颗大牡蛎一起消除，留下星光和更明亮的和弦。' }[kind];
+    for (const button of document.querySelectorAll('[data-demo]')) button.setAttribute('aria-pressed', String(button.dataset.demo === kind));
+    // Preview sound follows the shared mute setting and starts only on a user gesture.
+    unlockAudio(); drawPreview();
+  }
+
+  function openEffects() {
+    if (dialogOpen) return;
+    pointerId = null; dialogOpen = true; $('effects-dialog').showModal(); startPreview('bounce');
+  }
+
+  function stepPreview(dt) {
+    if (!preview || document.hidden) return;
+    const p = preview; p.accumulator += dt;
+    while (p.accumulator >= STEP && p.clock < 3.5) {
+      let pair = null;
+      p.world.step(STEP, (a, b) => { if (!p.completed && a.level === b.level && p.kind !== 'bounce') pair = [a, b]; }, (body, nx, ny, speed) => {
+        if (!reducedMotion) F.impact(body, nx, ny, speed);
+        if (p.kind === 'bounce') { void sound.play('bounce', body.level); p.eventCount++; }
+      });
+      if (pair) {
+        const [a, b] = pair, clearing = p.kind === 'clear', level = clearing ? 6 : a.level + 1;
+        const radius = levels[level].radius, x = (a.x + b.x) / 2, y = Math.min(B.floor - radius, (a.y + b.y) / 2);
+        p.world.remove(new Set([a.id, b.id]));
+        if (!clearing) { const body = p.world.add(level, radius, x, y, { vy: -48 }); if (!reducedMotion) F.birth(body); }
+        celebrate(x, y, levels[level].accent, radius, clearing, levels[level].points, p.effects);
+        void sound.play(clearing ? 'clear' : 'merge', level); p.completed = true; p.eventCount++;
+      }
+      for (const body of p.world.bodies) F.advance(body, STEP);
+      advanceEffects(p.effects, STEP); p.clock += STEP; p.accumulator -= STEP;
+    }
+    drawPreview();
+  }
+
+  function drawPreview() {
+    if (!preview) return;
+    const previewCanvas = $('effects-preview'), context = previewCanvas.getContext('2d');
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (previewCanvas.width !== 420 * ratio || previewCanvas.height !== 300 * ratio) { previewCanvas.width = 420 * ratio; previewCanvas.height = 300 * ratio; }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.fillStyle = '#eef1e2'; context.fillRect(0, 0, 420, 300);
+    context.strokeStyle = '#c5d2b8'; context.lineWidth = 2; context.beginPath(); context.moveTo(24, 260); context.lineTo(396, 260); context.stroke();
+    context.save(); context.translate(0, -320);
+    for (const body of preview.world.bodies) drawBody(body, context);
+    drawEffects(preview.effects, context); context.restore();
+    context.textAlign = 'center'; context.font = '10px "Microsoft YaHei", sans-serif'; context.fillStyle = '#89977d';
+    context.fillText(preview.clock > 2.5 ? '还想再看一次？轻点下方重播' : '小小相遇，也有大大快乐', 210, 284);
   }
 
   function resize() {
@@ -502,7 +716,7 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
     world.clear(); clock = 0; score = 0; mergeCount = 0; discovered = 0;
     current = randomLevel(); next = randomLevel(); aim = B.width / 2; lastDrop = -1000;
     ended = false; paused = false; dangerAt = null;
-    combo = 0; lastMerge = -10000; particles = []; ripples = []; mergeQueue = []; locked.clear();
+    combo = 0; lastMerge = -10000; effects = effectState(); mergeQueue = []; locked.clear();
     $('combo').classList.remove('show'); hideOverlay(); syncStats(); syncArt(); save();
   }
 
@@ -713,6 +927,15 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
       muted = !muted; storeLocal(KEY + '-muted', muted); syncSound();
       if (!muted) { unlockAudio(); tone(2); }
     });
+    $('effects-btn').addEventListener('click', openEffects);
+    for (const button of document.querySelectorAll('[data-demo]')) button.addEventListener('click', () => startPreview(button.dataset.demo));
+    $('replay-effect').addEventListener('click', () => startPreview(preview?.kind || 'bounce'));
+    for (const id of ['close-effects', 'done-effects']) $(id).addEventListener('click', () => $('effects-dialog').close());
+    $('effects-dialog').addEventListener('close', () => { preview = null; dialogOpen = false; pointerId = null; $('effects-btn').focus({ preventScroll: true }); });
+    $('effects-sound').addEventListener('click', () => {
+      muted = !muted; storeLocal(KEY + '-muted', muted); syncSound();
+      if (!muted) void sound.play(preview?.kind === 'clear' ? 'clear' : 'merge', 3);
+    });
     $('collection-btn').addEventListener('click', openCollection);
     $('edit-images-btn').addEventListener('click', openCollection);
     $('close-collection').addEventListener('click', () => $('collection-dialog').close());
@@ -738,10 +961,13 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
   }
 
   function syncSound() {
+    sound.setMuted(muted);
     $('sound-btn').setAttribute('aria-label', muted ? '开启音效' : '关闭音效');
     $('sound-btn').title = muted ? '开启音效' : '关闭音效';
     $('sound-btn').querySelector('use').setAttribute('href', muted ? '#i-muted' : '#i-sound');
     $('sound-btn').setAttribute('aria-pressed', String(!muted));
+    $('effects-sound').textContent = muted ? '音效已关闭' : '音效已开启';
+    $('effects-sound').setAttribute('aria-pressed', String(!muted));
   }
 
   async function init() {
@@ -766,12 +992,13 @@ window.OYSTER_LEVELS = [{"name":"小牡蛎","radius":14,"points":0,"color":"#d5c
       const dt = Math.min((now - previous) / 1000, .05); previous = now;
       if (running()) { accumulator += dt; while (accumulator >= STEP && running()) { tick(); accumulator -= STEP; } }
       else accumulator = 0;
+      if (preview) stepPreview(dt);
       if (now - saveAt > 1200 && running()) { save(); saveAt = now; }
       draw(); requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
     window.OysterGame = Object.freeze({
-      getState: () => ({ score, best, mergeCount, discovered, current, next, paused, ended, overlay, clock, dangerAt, bodyCount: world.bodies.length, bodies: world.bodies.map(b => ({ level: b.level, x: b.x, y: b.y, vx: b.vx, vy: b.vy, radius: b.radius })), customImageCount: customImages.size, defaultImageCount: defaultLoaded.filter(Boolean).length, levelCount: levels.length }),
+      getState: () => ({ score, best, mergeCount, discovered, current, next, paused, ended, overlay, clock, dangerAt, dialogOpen, bodyCount: world.bodies.length, bodies: world.bodies.map(b => ({ level: b.level, x: b.x, y: b.y, vx: b.vx, vy: b.vy, radius: b.radius, shape: F.shape(b) })), customImageCount: customImages.size, defaultImageCount: defaultLoaded.filter(Boolean).length, levelCount: levels.length, sound: sound.state(), effectCount: effects.particles.length, preview: preview ? { kind: preview.kind, clock: preview.clock, completed: preview.completed, eventCount: preview.eventCount, bodyCount: preview.world.bodies.length } : null }),
     });
     // Fixtures are available only to an explicit local test run, never in normal play.
     if (new URLSearchParams(location.search).has('test')) window.OysterTest = {
